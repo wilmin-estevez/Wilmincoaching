@@ -33,8 +33,6 @@ function fmtDate(iso: string) {
   return new Date(iso).toLocaleDateString('es-DO', { day: 'numeric', month: 'short' })
 }
 
-const PLAN_DAYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'] as const
-
 function planSummary(days: TrainingPlanDays) {
   const activeDays = PLAN_DAYS.filter(d => days[d])
   const names = activeDays.map(d => days[d]!.name).filter(Boolean)
